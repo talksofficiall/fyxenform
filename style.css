@@ -1,0 +1,158 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #000000, #111111, #1a1a1a);
+  overflow: hidden;
+  color: white;
+}
+
+/* Subtle textured reflection layer */
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top left, rgba(255,255,255,0.08), transparent 60%),
+              radial-gradient(circle at bottom right, rgba(255,255,255,0.05), transparent 60%);
+  backdrop-filter: blur(20px);
+  z-index: -2;
+}
+
+/* Liquid glass container */
+.container {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(25px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  padding: 40px 60px;
+  text-align: center;
+  max-width: 1000px;
+  width: 90%;
+  color: #fff;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.container:hover {
+  box-shadow: 0 0 60px rgba(255, 255, 255, 0.08);
+}
+
+.logo {
+  font-size: 2.5rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: white;
+  opacity: 0.9;
+}
+
+.subtitle {
+  margin: 10px 0 30px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.7);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+input, textarea {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 14px;
+  outline: none;
+  font-size: 1rem;
+  width: 250px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+textarea {
+  width: 300px;
+  height: 60px;
+  resize: none;
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+input:focus, textarea:focus {
+  border-color: rgba(255,255,255,0.5);
+  box-shadow: 0 0 12px rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.12);
+}
+
+button {
+  margin-top: 25px;
+  padding: 12px 40px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 40px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 0 15px rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+}
+
+button:hover {
+  background: rgba(255,255,255,0.25);
+  color: black;
+  box-shadow: 0 0 25px rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+}
+
+#statusMsg {
+  margin-top: 20px;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.7);
+}
+
+/* Subtle animated sheen effect */
+.container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255,255,255,0.1) 0%, transparent 30%, rgba(255,255,255,0.05) 70%, transparent 100%);
+  opacity: 0.3;
+  pointer-events: none;
+  animation: shine 8s infinite linear;
+  border-radius: 25px;
+}
+
+@keyframes shine {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* Responsive for mobile */
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  input, textarea {
+    width: 90%;
+  }
+
+  button {
+    width: 90%;
+  }
+}

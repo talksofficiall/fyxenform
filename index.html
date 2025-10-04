@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fyxen | Contact Us</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script type="module" src="script.js" defer></script>
+</head>
+<body>
+  <div class="background"></div>
+
+  <div class="container">
+    <h1 class="logo">Fyxen</h1>
+    <h2 class="subtitle">Get in Touch with Us</h2>
+
+    <form id="contactForm">
+      <div class="form-row">
+        <input type="text" id="name" name="name" placeholder="Your Name" required>
+        <input type="email" id="email" name="email" placeholder="E-mail" required>
+        <textarea id="message" name="message" placeholder="Message (optional)"></textarea>
+      </div>
+      <button type="submit" id="submitBtn">Send Message</button>
+    </form>
+
+    <p id="statusMsg"></p>
+  </div>
+</body>
+</html>
